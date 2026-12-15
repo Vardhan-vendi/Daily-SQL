@@ -1,0 +1,802 @@
+# MYSQL FUNDAMENTALS – COMPLETE NOTES
+============================================================
+
+1. INTRODUCTION TO DATABASES
+============================================================
+
+1.1 DB (DATABASE)
+-----------------
+A Database is an organized collection of data that can be stored, accessed, managed and retrieved.
+
+Examples:
+    
+- Employee database
+- Banking database
+- Student database
+- E-commerce database
+
+
+1.2 DBMS (DATABASE MANAGEMENT SYSTEM)
+--------------------------------------
+DBMS is software used to create, store, manage and retrieve data from databases.
+
+Examples:
+- MySQL
+- Oracle Database
+- PostgreSQL
+- Microsoft SQL Server
+- SQLite
+
+
+1.3 RDBMS (RELATIONAL DATABASE MANAGEMENT SYSTEM)
+-------------------------------------------------
+RDBMS is a type of DBMS that stores data in the form of tables (relations).
+
+A relational database consists of:
+- Tables (Relations)
+- Rows (Records / Tuples)
+- Columns (Attributes)
+- Primary Keys
+- Foreign Keys
+- Relationships between tables
+
+Example:
+
+EMPLOYEE TABLE
+
+employee_id | employee_name | department_id
+---------------------------------------------
+101         | Vardhan       | 10
+102         | Rahul           | 20
+103         | Priya            | 10
+
+DEPARTMENT TABLE
+
+department_id | department_name
+--------------------------------
+10            | IT
+20            | HR
+
+Here:
+- Each table represents a relation.
+- Each row represents a record (tuple).
+- Each column represents an attribute.
+- department_id connects the two tables.
+
+NOTE:
+MySQL, Oracle, PostgreSQL and SQL Server are examples
+of RDBMS products.
+
+
+============================================================
+2. MYSQL AND SQL
+============================================================
+
+2.1 MYSQL
+---------
+MySQL is a Relational Database Management System (RDBMS) used to store and manage structured data.
+
+MySQL supports:
+- Tables
+- Views
+- Indexes
+- Stored Procedures
+- Stored Functions
+- Triggers
+- Events
+
+
+2.2 SQL (STRUCTURED QUERY LANGUAGE)
+-----------------------------------
+SQL is a language used to communicate with relational database systems.
+
+SQL is used to:
+- Create database structures.
+- Insert records.
+- Retrieve records.
+- Update records.
+- Delete records.
+- Control access.
+- Manage transactions.
+
+
+2.3 SQL VS MYSQL
+----------------
+SQL  = Language used to communicate with databases.
+
+MySQL = Database management system that understands SQL.
+
+Other database systems also support SQL, with their own
+syntax variations and extensions.
+
+
+2.4 STORED PROGRAMS
+-------------------
+Stored programs are database programs stored inside
+the database.
+
+Examples:
+
+1. Stored Procedure
+   - Performs a set of SQL operations.
+   - Can accept IN, OUT and INOUT parameters.
+   - Called using CALL.
+
+2. Stored Function
+   - Performs operations and returns a value.
+   - Can be used in SQL expressions, subject to restrictions.
+
+3. Trigger
+   - Executes automatically when a specified database
+     event occurs.
+
+IMPORTANT:
+PL/SQL = Oracle's Procedural Language extension to SQL.
+
+MySQL uses its own stored-program language and syntax.
+It is NOT called PL/SQL.
+
+
+============================================================
+3. SQL COMMANDS AND CLAUSES
+============================================================
+
+COMMANDS:
+Commands are SQL statements or instructions used to perform specific database operations.
+
+Examples:
+CREATE, INSERT, SELECT, UPDATE, DELETE, DROP.
+
+CLAUSES:
+Clauses are individual components of SQL statements used to specify conditions, filtering, grouping and ordering.
+
+Examples:
+WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.
+
+
+============================================================
+4. MYSQL DATA TYPES
+============================================================
+
+Data types define what kind of values a column can store.
+
+Major categories:
+
+1. Numeric Data Types
+2. String / Character Data Types
+3. Date and Time Data Types
+4. Binary Data Types
+5. Special Data Types
+
+
+------------------------------------------------------------
+4.1 NUMERIC DATA TYPES
+------------------------------------------------------------
+
+A. INTEGER DATA TYPES
+---------------------
+
+Integer data types store whole numbers.
+
+They are classified into:
+
+1. SIGNED
+   - Stores both positive and negative numbers.
+   - Includes zero.
+
+2. UNSIGNED
+   - Stores only zero and positive numbers.
+   - Does not allow negative numbers.
+
+FORMULAS:
+
+SIGNED RANGE:
+-2^(n-1) TO 2^(n-1) - 1
+
+UNSIGNED RANGE:
+0 TO 2^n - 1
+
+Here, n = number of bits.
+
+INTEGER DATA TYPES:
+
+DATA TYPE       STORAGE       SIGNED RANGE
+------------------------------------------------------------
+TINYINT           1 BYTE        -128 TO 127
+SMALLINT        2 BYTES       -32,768 TO 32,767
+MEDIUMINT      3 BYTES       -8,388,608 TO 8,388,607
+INT                  4 BYTES       -2,147,483,648 TO 2,147,483,647
+BIGINT             8 BYTES       Very large integer range
+
+UNSIGNED RANGES:
+
+DATA TYPE       STORAGE       UNSIGNED RANGE
+------------------------------------------------------------
+TINYINT           1 BYTE        0 TO 255
+SMALLINT        2 BYTES       0 TO 65,535
+MEDIUMINT      3 BYTES       0 TO 16,777,215
+INT                  4 BYTES       0 TO 4,294,967,295
+BIGINT             8 BYTES       0 TO 18,446,744,073,709,551,615
+
+IMPORTANT:
+- INT and INTEGER are synonyms in MySQL.
+- UNSIGNED removes the negative range.
+- Storage size does not change when UNSIGNED is used.
+
+
+B. DECIMAL AND FLOATING-POINT DATA TYPES
+-----------------------------------------
+
+Used to store numeric values containing decimal portions.
+
+1. FLOAT
+   - Storage: 4 bytes
+   - Stores approximate decimal values.
+   - Suitable for approximate measurements.
+
+2. DOUBLE
+   - Storage: 8 bytes
+   - More precision than FLOAT.
+   - Suitable for scientific calculations.
+
+3. DECIMAL(M,D)
+   - Stores exact decimal values.
+   - M = Total number of digits.
+   - D = Number of digits after the decimal point.
+
+Example:
+
+DECIMAL(8,2)
+
+Total digits = 8
+Digits after decimal = 2
+Digits before decimal = 6
+
+Maximum positive value = 999999.99
+
+WHY USE DECIMAL INSTEAD OF FLOAT FOR MONEY?
+
+FLOAT and DOUBLE store approximate binary floating-point
+values.
+
+DECIMAL stores exact decimal values within its defined precision.
+
+REAL-WORLD APPLICATIONS:
+- Salary
+- Product price
+- Bank balance
+- Tax calculations
+- Financial transactions
+
+RECOMMENDATION:
+Use DECIMAL for financial values.
+
+
+------------------------------------------------------------
+4.2 STRING / CHARACTER DATA TYPES
+------------------------------------------------------------
+
+Used to store text, names, codes and descriptions.
+
+1. CHAR(M)
+   - Fixed-length string.
+   - Maximum length: 255 characters.
+   - Example: CHAR(2) for country codes.
+
+2. VARCHAR(M)
+   - Variable-length string.
+   - Maximum subject to MySQL row-size limits and
+     character set.
+   - Example: VARCHAR(100) for employee names.
+
+3. TEXT
+   - Stores large text.
+   - Maximum: 65,535 bytes.
+
+4. TINYTEXT
+   - Maximum: 255 bytes.
+
+5. MEDIUMTEXT
+   - Maximum: 16,777,215 bytes.
+
+6. LONGTEXT
+   - Maximum: 4,294,967,295 bytes.
+
+CHAR VS VARCHAR:
+
+CHAR:
+- Fixed-length.
+- Space-padded.
+- Useful for fixed-length values.
+
+VARCHAR:
+- Variable-length.
+- Stores actual string length plus length information.
+- Useful for names, email addresses and addresses.
+
+
+------------------------------------------------------------
+4.3 BOOLEAN DATA TYPE
+------------------------------------------------------------
+
+BOOLEAN or BOOL is an alias for TINYINT(1) in MySQL.
+
+Values:
+
+0 = FALSE
+1 = TRUE
+
+Example:
+
+is_active BOOLEAN DEFAULT TRUE;
+
+REAL-WORLD APPLICATIONS:
+- Employee active status.
+- Payment completed status.
+- Account verification.
+- Product availability.
+
+NOTE:
+BOOLEAN is not a separate one-bit storage type in MySQL.
+
+
+------------------------------------------------------------
+4.4 DATE AND TIME DATA TYPES
+------------------------------------------------------------
+
+Used to store dates, times and timestamps.
+
+DATA TYPE       STORAGE       FORMAT
+------------------------------------------------------------
+DATE               3 BYTES       YYYY-MM-DD
+TIME                3 BYTES       HH:MM:SS
+DATETIME        5 BYTES       YYYY-MM-DD HH:MM:SS
+TIMESTAMP      4 BYTES       YYYY-MM-DD HH:MM:SS
+YEAR                1 BYTE        YYYY
+
+NOTE:
+These are base storage sizes without fractional seconds.
+
+DATE:
+Stores only date.
+
+Example:
+'2026-11-09'
+
+TIME:
+Stores time or time intervals.
+
+Example:
+'09:30:00'
+
+DATETIME:
+Stores both date and time.
+
+Example:
+'2026-11-09 09:30:00'
+
+TIMESTAMP:
+Stores a date and time using an epoch-based internal representation.
+
+- Supports time-zone conversion.
+- Can automatically store the current timestamp.
+- Range is approximately 1970 to 2038.
+
+YEAR:
+Stores a year.
+
+Example:
+2025
+
+CURRENT_TIMESTAMP:
+Returns the current date and time.
+
+Example:
+
+CREATE TABLE employees (
+    employee_id INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+ON UPDATE CURRENT_TIMESTAMP:
+Automatically updates the timestamp when the row changes.
+
+Example:
+
+updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+ON UPDATE CURRENT_TIMESTAMP;
+
+
+------------------------------------------------------------
+4.5 ENUM AND SET DATA TYPES
+------------------------------------------------------------
+
+A. ENUM
+-------
+
+ENUM allows only ONE value from a predefined list.
+
+Example:
+
+gender ENUM('MALE', 'FEMALE', 'OTHER');
+
+employment_status ENUM(
+    'ACTIVE',
+    'INACTIVE',
+    'DEACTIVATED'
+) DEFAULT 'ACTIVE';
+
+REAL-WORLD APPLICATIONS:
+- Employment status.
+- Payment status.
+- Order status.
+- Priority level.
+
+STORAGE:
+- 1 byte for up to 255 members.
+- 2 bytes for 256 to 65,535 members.
+
+
+B. SET
+------
+
+SET allows MULTIPLE values from a predefined list.
+
+Example:
+
+skills SET('SQL', 'JAVA', 'PYTHON');
+
+Insert:
+
+'JAVA,PYTHON,SQL'
+
+REAL-WORLD APPLICATIONS:
+- Multiple predefined skills.
+- Multiple predefined preferences.
+
+STORAGE:
+1 to 8 bytes, depending on the number of members.
+
+ENUM VS SET:
+
+ENUM = One predefined value.
+SET  = Multiple predefined values.
+
+NOTE:
+For frequently changing categories or complex relationships, separate lookup and relationship tables are often better.
+
+
+============================================================
+5. MYSQL DATA TYPE QUICK REFERENCE
+============================================================
+
+NUMERIC:
+TINYINT, SMALLINT, MEDIUMINT, INT, BIGINT,
+FLOAT, DOUBLE, DECIMAL, BIT.
+
+STRING:
+CHAR, VARCHAR, TINYTEXT, TEXT,
+MEDIUMTEXT, LONGTEXT.
+
+DATE AND TIME:
+DATE, TIME, DATETIME, TIMESTAMP, YEAR.
+
+BINARY:
+BINARY, VARBINARY, TINYBLOB, BLOB,
+MEDIUMBLOB, LONGBLOB.
+
+SPECIAL:
+BOOLEAN, ENUM, SET, JSON.
+
+SPATIAL:
+GEOMETRY, POINT, LINESTRING, POLYGON,
+MULTIPOINT, MULTILINESTRING, MULTIPOLYGON.
+
+
+============================================================
+6. SQL COMMAND CLASSIFICATION
+============================================================
+
+SQL commands are classified into FIVE major categories:
+
+1. DDL  - DATA DEFINITION LANGUAGE
+2. DML  - DATA MANIPULATION LANGUAGE
+3. DQL  - DATA QUERY LANGUAGE
+4. DCL  - DATA CONTROL LANGUAGE
+5. TCL  - TRANSACTION CONTROL LANGUAGE
+
+
+------------------------------------------------------------
+6.1 DDL - DATA DEFINITION LANGUAGE
+------------------------------------------------------------
+
+DDL commands are used to create and modify the structure of database objects.
+
+COMMANDS:
+
+1. CREATE
+   Creates database objects such as databases, tables
+   and views.
+
+2. ALTER --- ADD ,MODIFY OR DROP
+   Modifies the existing structure of a table.
+
+3. DROP
+   Permanently removes database objects.
+
+4. TRUNCATE
+   Removes all records from a table while retaining
+   its structure.
+
+5. RENAME
+   Renames a database object, such as a table.
+
+CREATE TABLE SYNTAX:
+
+CREATE TABLE table_name (
+    column_name DATA_TYPE CONSTRAINTS,
+    column_name DATA_TYPE CONSTRAINTS
+);
+
+EXAMPLE:
+
+CREATE TABLE employees (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(100),
+    age TINYINT UNSIGNED,
+    salary DECIMAL(10,2)
+);
+
+CREATE DATABASE:
+
+CREATE DATABASE company_db;
+
+USE DATABASE:
+
+USE company_db;
+
+ALTER TABLE:
+
+ALTER TABLE employees
+ADD email VARCHAR(100);
+
+MODIFY COLUMN:
+
+ALTER TABLE employees
+MODIFY salary DECIMAL(12,2);
+
+DROP TABLE:
+
+DROP TABLE employees;
+
+TRUNCATE TABLE:
+
+TRUNCATE TABLE employees;
+
+RENAME TABLE:
+
+RENAME TABLE employees TO employee_details;
+
+
+------------------------------------------------------------
+6.2 DML - DATA MANIPULATION LANGUAGE
+------------------------------------------------------------
+
+DML commands are used to insert, modify and delete records.
+
+COMMANDS:
+
+1. INSERT
+2. UPDATE
+3. DELETE
+
+INSERT:
+
+INSERT INTO employees
+VALUES (101, 'Vardhan', 23, 45000.00);
+
+UPDATE:
+
+UPDATE employees
+SET salary = 50000
+WHERE employee_id = 101;
+
+DELETE:
+
+DELETE FROM employees
+WHERE employee_id = 101;
+
+
+------------------------------------------------------------
+6.3 DQL - DATA QUERY LANGUAGE
+------------------------------------------------------------
+
+DQL is used to retrieve data from database tables.
+
+COMMAND:
+
+SELECT
+
+EXAMPLE:
+
+SELECT * FROM employees;
+
+SELECT employee_name, salary
+FROM employees;
+
+NOTE:
+- SELECT is commonly classified separately as DQL for learning purposes.
+- process Evaluation -  FROM ---> SELECT
+
+
+------------------------------------------------------------
+6.4 DCL - DATA CONTROL LANGUAGE
+------------------------------------------------------------
+
+DCL commands manage database access and permissions.
+
+COMMANDS:
+
+1. GRANT
+   Gives privileges to users.
+
+2. REVOKE
+   Removes privileges from users.
+
+EXAMPLES:
+
+GRANT SELECT ON company_db.employees
+TO 'user1'@'localhost';
+
+REVOKE SELECT ON company_db.employees
+FROM 'user1'@'localhost';
+
+
+------------------------------------------------------------
+6.5 TCL - TRANSACTION CONTROL LANGUAGE
+------------------------------------------------------------
+
+TCL commands manage database transactions.
+
+COMMANDS:
+
+1. COMMIT
+   Permanently saves transaction changes.
+
+2. ROLLBACK
+   Reverses uncommitted transaction changes.
+
+3. SAVEPOINT
+   Creates a point inside a transaction to which
+   you can roll back.
+
+EXAMPLE:
+
+START TRANSACTION;
+
+UPDATE employees
+SET salary = 55000
+WHERE employee_id = 101;
+
+SAVEPOINT salary_update;
+
+UPDATE employees
+SET salary = 60000
+WHERE employee_id = 102;
+
+ROLLBACK TO SAVEPOINT salary_update;
+
+COMMIT;
+
+IMPORTANT:
+Transaction behavior depends on the storage engine.
+In MySQL, use InnoDB for transactional tables.
+
+
+============================================================
+7. SQL COMMANDS VS CLAUSES
+============================================================
+
+COMMANDS:
+CREATE, ALTER, DROP, INSERT, UPDATE,
+DELETE, SELECT, GRANT, COMMIT.
+
+CLAUSES:
+WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.
+
+EXAMPLE:
+
+SELECT department_id, AVG(salary)
+FROM employees
+WHERE salary > 20000
+GROUP BY department_id
+HAVING AVG(salary) > 30000
+ORDER BY AVG(salary) DESC
+LIMIT 5;
+
+CLAUSE PURPOSE:
+
+WHERE:
+Filters individual rows.
+
+GROUP BY:
+Groups rows based on one or more columns.
+
+HAVING:
+Filters grouped results.
+
+ORDER BY:
+Sorts the result.
+
+LIMIT:
+Restricts the number of returned rows.
+
+
+============================================================
+8. IMPORTANT POINTS TO REMEMBER
+============================================================
+
+1. SQL is a language; MySQL is an RDBMS.
+
+2. RDBMS stores structured data in related tables.
+
+3. A row is also called a record or tuple.
+
+4. A column is also called an attribute.
+
+5. INT = 4 bytes.
+
+6. BIGINT = 8 bytes.
+
+7. DECIMAL is preferred for financial calculations.
+
+8. CHAR = Fixed-length string.
+
+9. VARCHAR = Variable-length string.
+
+10. DATE = Date only.
+
+11. DATETIME = Date and time.
+
+12. TIMESTAMP = Date and time with time-zone conversion.
+
+13. ENUM = One predefined value.
+
+14. SET = Multiple predefined values.
+
+15. BOOLEAN = TINYINT(1) alias in MySQL.
+
+16. DDL = Structure.
+
+17. DML = Records manipulation.
+
+18. DQL = Data retrieval.
+
+19. DCL = Permissions.
+
+20. TCL = Transactions.
+
+
+============================================================
+9. LEARNING ORDER
+============================================================
+
+STEP 1: Database Fundamentals
+STEP 2: MySQL and SQL Introduction
+STEP 3: Data Types
+STEP 4: DDL Commands
+STEP 5: DML Commands
+STEP 6: DQL and SELECT
+STEP 7: WHERE and Filtering
+STEP 8: Operators
+STEP 9: Aggregate Functions
+STEP 10: GROUP BY and HAVING
+STEP 11: JOINS
+STEP 12: Subqueries
+STEP 13: Constraints
+STEP 14: Views and Indexes
+STEP 15: Stored Procedures and Functions
+STEP 16: TCL and Transactions
+
+END OF MYSQL FUNDAMENTALS NOTES
+============================================================
