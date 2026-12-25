@@ -1,4 +1,42 @@
 use labtasks;
+
+-- 24/ 12/ 2026
+-- *********************
+
+
+# display the employee earning more sal then their managers using subQueries
+select * from emp where job = "manager";
+
+# display the employee who earn greater than dept avg salary and less than overall company average salary.
+
+
+explain analyze
+select * from (
+select *, avg(sal) over(partition by deptno) as deptAvgSal ,avg(sal) over() as compAvgSal from emp  
+) as result 
+where sal > deptAvgSal and sal < compAvgSal ;
+
+
+select * from emp e where 
+			sal > (select avg(sal) as deptAvg from emp d where e.deptno =d.deptno) and 
+            sal < (select avg(sal) as compAvg from emp);
+
+with comAvg as (
+	select avg(sal) as compAvg from  emp
+),
+deptAvg as (
+	select deptno, avg(sal) as deptAvg from emp group by deptno
+)
+
+select * from emp e where
+		sal < (select compAvg from comAvg) 
+				and
+		exists (select 1 from deptAvg d where e.deptno = d.deptno and e.sal > d.deptAvg);
+
+
+
+
+
 -- LEVEL - 1 : SELECT
 -- 1. Display all columns from the employee table.
 	SELECT * FROM employee ;
@@ -418,3 +456,41 @@ select * from dept;
 
 -- 8. Count employees in each department and display department names.
 select dept.dname, count(*) from emp inner join dept on emp.deptno = dept.deptno group by emp.deptno;
+
+use labtasks;
+-- display second highest salary from employee in each department
+
+select ename,max(sal)
+from emp e1 where e1.deptno = e2.deptno and sal < max(sal);
+
+select ename,max(sal) from emp e1
+join 
+(select deptno,max(sal) from emp e2 where  e1.deptno = e2.deptno ) as max_table
+on e1.deptno = max_table.deptno and e1.sal < max_table.max(sal);
+
+-- 22-12-2026		
+        
+# 1. Rank all employees by sal descending using RANK(), allowing gaps when salaries tie.
+		select * ,rank() over(order by sal desc) from emp;
+
+# 2. Within each department, show each employee's hiredate alongside the hiredate of the next person hired in that same department using LEAD().      
+     
+     select empno,ename,hiredate,lead(hiredate) over(partition by deptno rows between unbounded preceding  and unbounded following) as next_hired_date  from emp;
+     
+	-- 23-12-2026
+#  1. Display each employee's name, salary, the highest salary in their department, and the lowest salary in their department on the same row.
+		select ename,sal,deptno,max(sal) over(partition by deptno) as max_sal,min(sal) over(partition by deptno) as min_sal from emp;
+        
+		select ename,sal,deptno,lag(sal) over(partition by deptno order by sal desc rows between  unbounded preceding  and unbounded following) as max_sal ,
+        lead(sal) over(partition by deptno order by sal desc rows between  unbounded preceding  and unbounded following) as min_sal from emp;
+	
+
+# 2. Assign a unique sequential number (1, 2, 3...) to every employee ordered by their hire date from oldest to newest
+		select * ,row_number() over(order by hiredate)-1 as hire_order from emp;
+        
+        
+ # create a procedure to print area of rectangle with taking 2 params
+       
+call areaRect(10,20);
+call areaRect(1,20);
+        

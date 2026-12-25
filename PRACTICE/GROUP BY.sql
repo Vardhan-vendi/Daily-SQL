@@ -156,10 +156,20 @@ select department_id, min(salary),max(salary),avg(salary),sum(salary),count(empl
 		select department_id,count(employee_id) from employee group by department_id having max(salary) >100000;
 
 # 27. Display departments whose minimum salary is less than 45,000.
+	select department_id from employee group by department_id having min(salary) < 45000;
 # 28. Display genders whose average salary is greater than 65,000.
-# 29. Display cities where the total salary is greater than 200,000.
-# 30. Display departments having more than 3 employees and an average salary greater than 60,000.
+	select gender from employee group by gender having avg(salary) > 65000;
 
+use sql_practice;
+# 29. Display cities where the total salary is greater than 200,000.
+		select city from employee group by city having sum(salary) > 200000;
+# 30. Display departments having more than 3 employees and an average salary greater than 60,000.
+		select e.department_id,d.department_name,count(e.employee_id) from employee e
+		join department d using(department_id)
+		group by e.department_id having count(employee_id) > 3 and avg(salary) > 60000; 
+
+	
+	select employee_id,enployee_name from employee GROUP BY employee_id;
 
 # Level 4: Multiple Column GROUP BY (31–40)
 # Focus: Grouping using two or more columns.
